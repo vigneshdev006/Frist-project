@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030308" />
+    <meta name="description" content="A cinematic, interactive 3D energy core." />
+    <title>NEXUS — Energy Core</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./script.js"></script>
+  </head>
+  <body>
+    <main class="experience" aria-label="Interactive NEXUS energy core experience">
+      <div id="scene" class="scene" aria-hidden="true"></div>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <header class="brand hud">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <div class="eyebrow">FIELD STUDY 08 <i></i> ACTIVE</div>
+          <h1>NEXUS<span class="brand-period">.</span></h1>
+          <p>ENERGY CORE / <span id="header-mode">SPIRAL GALAXY</span></p>
+        </div>
+      </header>
+
+      <div class="telemetry hud" aria-live="polite">
+        <span class="telemetry-dot"></span>
+        <span id="fps-readout">-- FPS</span>
+        <span class="telemetry-divider"></span>
+        <span id="particle-readout">16,000 PTS</span>
+      </div>
+
+      <div class="scene-coordinate hud" aria-hidden="true">
+        <span>CORE / 00.08.24</span>
+        <span class="coordinate-line"></span>
+        <span>48° 12′ 09″ N</span>
+      </div>
+
+      <section class="mode-dock hud" aria-label="Choose a particle formation">
+        <div class="dock-heading"><span>01</span> FORMATION</div>
+        <div class="mode-list" role="group" aria-label="Particle formation">
+          <button class="mode-button is-active" data-mode="galaxy" aria-pressed="true"><span>01</span> Galaxy</button>
+          <button class="mode-button" data-mode="sphere" aria-pressed="false"><span>02</span> Sphere</button>
+          <button class="mode-button" data-mode="dna" aria-pressed="false"><span>03</span> Double helix</button>
+          <button class="mode-button" data-mode="knot" aria-pressed="false"><span>04</span> Torus knot</button>
+          <button class="mode-button" data-mode="supernova" aria-pressed="false"><span>05</span> Supernova</button>
+        </div>
+      </section>
+
+      <button id="panel-toggle" class="panel-toggle hud" type="button" aria-expanded="true" aria-controls="control-panel">
+        <span class="toggle-icon" aria-hidden="true"><i></i><i></i></span>
+        <span class="toggle-label">CONTROLS</span>
+      </button>
+
+      <aside id="control-panel" class="control-panel hud" aria-label="Scene controls">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">SYSTEM SETTINGS</span>
+            <h2>Parameters</h2>
+          </div>
+          <span class="panel-index">02 / 05</span>
+        </div>
+
+        <label class="control-row" for="rotation-speed">
+          <span class="control-label">Rotation speed <output id="speed-value">0.65×</output></span>
+          <input id="rotation-speed" type="range" min="0" max="2" step="0.05" value="0.65" />
+          <span class="range-ends"><span>STILL</span><span>RAPID</span></span>
+        </label>
+
+        <label class="control-row" for="bloom-intensity">
+          <span class="control-label">Bloom intensity <output id="bloom-value">1.25</output></span>
+          <input id="bloom-intensity" type="range" min="0" max="2.5" step="0.05" value="1.25" />
+          <span class="range-ends"><span>SUBTLE</span><span>RADIANT</span></span>
+        </label>
+
+        <label class="control-row" for="particle-size">
+          <span class="control-label">Particle size <output id="size-value">2.2</output></span>
+          <input id="particle-size" type="range" min="1" max="5" step="0.1" value="2.2" />
+          <span class="range-ends"><span>FINE</span><span>BOLD</span></span>
+        </label>
+
+        <fieldset class="theme-control">
+          <legend>Color spectrum</legend>
+          <div class="theme-options">
+            <button type="button" class="theme-swatch is-selected" data-theme="cyber" aria-label="Cyberpunk Neon theme" aria-pressed="true"><span class="swatch-cyber"></span><small>CYBER</small></button>
+            <button type="button" class="theme-swatch" data-theme="solar" aria-label="Solar Flare theme" aria-pressed="false"><span class="swatch-solar"></span><small>SOLAR</small></button>
+            <button type="button" class="theme-swatch" data-theme="matrix" aria-label="Matrix Emerald theme" aria-pressed="false"><span class="swatch-matrix"></span><small>MATRIX</small></button>
+          </div>
+        </fieldset>
+
+        <div class="auto-row">
+          <div><span class="control-label">Auto-rotate</span><small>ORBITAL MOVEMENT</small></div>
+          <label class="switch" for="auto-rotate">
+            <input id="auto-rotate" type="checkbox" checked />
+            <span class="switch-track"></span>
+          </label>
+        </div>
+
+        <div class="panel-footer"><span class="footer-pulse"></span> SYSTEM NOMINAL <span>v.2.08</span></div>
+      </aside>
+
+      <div class="interaction-hint hud"><span class="hint-mouse" aria-hidden="true"></span> DRAG TO ORBIT <b>·</b> SCROLL TO ZOOM <b>·</b> CLICK TO PULSE</div>
+
+      <div id="loading" class="loading-screen" role="status" aria-live="polite">
+        <div class="loading-content">
+          <div class="loading-emblem"><span></span><span></span><span></span></div>
+          <p>INITIALIZING FIELD</p>
+          <div class="loading-track"><span></span></div>
+          <small id="loading-message">CALIBRATING PARTICLE ARRAY</small>
+        </div>
+      </div>
+      <noscript><div class="noscript-message">This experience requires JavaScript and WebGL.</div></noscript>
+    </main>
+  </body>
+</html>
